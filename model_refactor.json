@@ -1,0 +1,12 @@
+{
+  "title": "Model Refactor",
+  "models": [
+    { "name": "ProductDto", "purpose": "Data transfer object" },
+    { "name": "ProductEntity", "purpose": "Persistence entity" }
+  ],
+  "codeExample": {
+    "input": "Create new ProductDto",
+    "output": "Immutable record created",
+    "code": "public record ProductDto(int Id, string Name);"
+  }
+}

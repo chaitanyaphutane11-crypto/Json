@@ -1,0 +1,16 @@
+{
+  "title": "Dependency Injection Container",
+  "description": "Schema for services registered in DI.",
+  "services": [
+    {
+      "name": "IProductService",
+      "lifetime": "Scoped",
+      "implementation": "ProductService",
+      "codeExample": {
+        "input": "Request ProductService via constructor",
+        "output": "Instance of ProductService injected",
+        "code": "builder.Services.AddScoped<IProductService, ProductService>();"
+      }
+    }
+  ]
+}

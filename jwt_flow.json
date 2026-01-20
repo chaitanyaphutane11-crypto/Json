@@ -1,0 +1,11 @@
+{
+  "title": "JWT Authentication Flow",
+  "issuer": "demo-issuer",
+  "audience": "demo-audience",
+  "signingKey": "super-secret-key-123",
+  "codeExample": {
+    "input": "Login request with valid credentials",
+    "output": "JWT issued with claims",
+    "code": "builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJwtBearer(options => { options.TokenValidationParameters = new TokenValidationParameters { ValidateIssuer = true, ValidateAudience = true, ValidIssuer = \"demo-issuer\", ValidAudience = \"demo-audience\", IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(\"super-secret-key-123\")) }; });"
+  }
+}

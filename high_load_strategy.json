@@ -1,0 +1,12 @@
+{
+  "title": "High Load Strategy",
+  "strategies": [
+    { "name": "Caching", "tool": "Redis" },
+    { "name": "Load Balancing", "tool": "NGINX" }
+  ],
+  "codeExample": {
+    "input": "Request product list",
+    "output": "Response served from Redis cache",
+    "code": "services.AddStackExchangeRedisCache(options => options.Configuration = \"localhost:6379\");"
+  }
+}

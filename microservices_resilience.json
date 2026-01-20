@@ -1,0 +1,23 @@
+{
+  "title": "Microservices Resilience Patterns",
+  "patterns": [
+    {
+      "name": "Retry",
+      "library": "Polly",
+      "codeExample": {
+        "input": "Transient HttpRequestException",
+        "output": "Retry executed 3 times",
+        "code": "Policy.Handle<HttpRequestException>().RetryAsync(3)"
+      }
+    },
+    {
+      "name": "Circuit Breaker",
+      "library": "Polly",
+      "codeExample": {
+        "input": "5 consecutive failures",
+        "output": "Circuit opened for 30s",
+        "code": "Policy.Handle<HttpRequestException>().CircuitBreakerAsync(5, TimeSpan.FromSeconds(30))"
+      }
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "title": "ValueTask vs Task",
+  "comparison": [
+    { "aspect": "Allocation", "task": "Always allocates", "valueTask": "Can avoid allocation" }
+  ],
+  "codeExample": {
+    "input": "Call GetCountAsync()",
+    "output": "Returns 42 without allocation",
+    "code": "public async ValueTask<int> GetCountAsync() => 42;"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "title": "Middleware Pipeline",
+  "description": "Defines the sequence of middleware components in the ASP.NET Core pipeline.",
+  "components": [
+    {
+      "name": "LoggingMiddleware",
+      "purpose": "Capture request/response logs",
+      "order": 1,
+      "codeExample": {
+        "input": "GET /api/products",
+        "output": "Console logs: Request:/api/products, Response:200",
+        "code": "public async Task Invoke(HttpContext ctx) { Console.WriteLine($\"Request:{ctx.Request.Path}\"); await _next(ctx); Console.WriteLine($\"Response:{ctx.Response.StatusCode}\"); }"
+      }
+    },
+    {
+      "name": "AuthMiddleware",
+      "purpose": "Handle authentication",
+      "order": 2,
+      "codeExample": {
+        "input": "Request with missing JWT",
+        "output": "Response 401 Unauthorized",
+        "code": "public async Task Invoke(HttpContext ctx) { if(!ctx.User.Identity.IsAuthenticated) { ctx.Response.StatusCode=401; return; } await _next(ctx); }"
+      }
+    }
+  ]
+}

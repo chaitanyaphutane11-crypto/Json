@@ -1,0 +1,13 @@
+{
+  "title": "GitFlow Workflow",
+  "description": "Branching strategy for collaborative development.",
+  "branches": [
+    { "name": "main", "purpose": "Stable production code" },
+    { "name": "develop", "purpose": "Integration branch" }
+  ],
+  "codeExample": {
+    "input": "Developer starts new feature",
+    "output": "Feature branch created from develop",
+    "code": "git checkout -b feature/my-feature develop"
+  }
+}

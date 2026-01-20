@@ -1,0 +1,10 @@
+{
+  "title": "Azure Identity & KeyVault Integration",
+  "identity": { "type": "Managed Identity" },
+  "keyVault": { "name": "my-keyvault" },
+  "codeExample": {
+    "input": "Request secret JwtSigningKey",
+    "output": "Secret value retrieved from KeyVault",
+    "code": "var client = new SecretClient(new Uri(vaultUri), new DefaultAzureCredential()); var secret = client.GetSecret(\"JwtSigningKey\");"
+  }
+}

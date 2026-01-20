@@ -1,0 +1,14 @@
+{
+  "title": "Database Repositories",
+  "repositories": [
+    {
+      "name": "ProductRepository",
+      "methods": ["GetAsync", "AddAsync"],
+      "codeExample": {
+        "input": "Call GetAsync(1)",
+        "output": "Returns ProductEntity with Id=1",
+        "code": "public async Task<ProductEntity> GetAsync(int id) => await _ctx.Products.FindAsync(id);"
+      }
+    }
+  ]
+}
